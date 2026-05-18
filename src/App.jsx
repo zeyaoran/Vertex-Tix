@@ -13,7 +13,7 @@ import Login from "./components/Login";
 import Footer from "./components/Footer";
 import Profile from "./components/Profile";
 import LoadingScreen from "./components/LoadingScreen";
-import api from "./api";
+import api from "./api/index";
 import {
   clearAuthSession,
   getAuthToken,

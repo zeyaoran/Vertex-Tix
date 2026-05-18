@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { LogOut, UserRound } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import api from "../api";
+import api from "../api/index";
 import { clearAuthSession, getAuthUser } from "../utils/auth";
 import ConfirmDialog from "./ConfirmDialog";
 import UserAvatar from "./UserAvatar";

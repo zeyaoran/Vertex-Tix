@@ -2,7 +2,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { formatRupiah } from "../utils/tickets";
-import api from "../api";
+import api from "../api/index";
 
 export default function Payment() {
   const navigate = useNavigate();

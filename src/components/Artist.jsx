@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 import api from "../api/index";
 
 export default function Artist() {
-
   const navigate = useNavigate();
 
   const [artists, setArtists] = useState([]);
 
   useEffect(() => {
-    api.get("/artists")
+    api
+      .get("/artists")
       .then((res) => {
         setArtists(res.data.data || []);
       })
@@ -19,27 +19,19 @@ export default function Artist() {
       });
   }, []);
 
+  // tampilkan cuma 8 artist
+  const visibleArtists = artists.slice(0, 9);
+
   return (
     <div className="bg-[#0b0b0f] text-white py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-
         {/* HEADER */}
         <div className="flex justify-between items-center mb-6">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-2xl font-bold"
-          >
+          <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="text-2xl font-bold">
             Top Artists
           </motion.h2>
 
-          <motion.span
-            whileHover={{ x: 5 }}
-            onClick={() => navigate("/artists")}
-            className="text-sm text-purple-400 cursor-pointer hover:text-pink-400 transition"
-          >
+          <motion.span whileHover={{ x: 5 }} onClick={() => navigate("/artists")} className="text-sm text-purple-400 cursor-pointer hover:text-pink-400 transition">
             View All
           </motion.span>
         </div>
@@ -59,7 +51,7 @@ export default function Artist() {
           }}
           className="flex gap-8 overflow-x-auto pb-4 scrollbar-hide"
         >
-          {artists.map((artist) => (
+          {visibleArtists.map((artist) => (
             <motion.div
               key={artist.id}
               initial={{ opacity: 0, y: 40 }}
@@ -76,7 +68,6 @@ export default function Artist() {
               }
               className="flex flex-col items-center gap-3 min-w-[100px] group cursor-pointer"
             >
-
               {/* AVATAR */}
               <motion.div
                 whileHover={{
@@ -85,13 +76,34 @@ export default function Artist() {
                   boxShadow: "0 0 35px rgba(236,72,153,0.45)",
                 }}
                 transition={{ duration: 0.3 }}
-                className="p-[3px] rounded-full bg-gradient-to-r from-purple-500 to-pink-500"
+                className="
+                  w-24
+                  h-24
+                  p-[3px]
+                  rounded-full
+                  overflow-hidden
+                  bg-gradient-to-r
+                  from-purple-500
+                  to-pink-500
+                  flex
+                  items-center
+                  justify-center
+                "
               >
-                <div className="bg-[#0b0b0f] p-[3px] rounded-full">
+                <div className="w-full h-full bg-[#0b0b0f] p-[3px] rounded-full overflow-hidden">
                   <img
                     src={artist.image_url}
                     alt={artist.name}
-                    className="w-24 h-24 rounded-full object-cover group-hover:scale-110 transition duration-500"
+                    className="
+                      w-full
+                      h-full
+                      rounded-full
+                      object-cover
+                      aspect-square
+                      group-hover:scale-110
+                      transition
+                      duration-500
+                    "
                   />
                 </div>
               </motion.div>

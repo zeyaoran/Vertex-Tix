@@ -50,7 +50,7 @@ export default function Event() {
         {/* LIST */}
         <div className="space-y-4">
 
-          {events.slice(0, 4).map((event, index) => (
+          {events.slice(0, 3).map((event, index) => (
 
             <motion.div
               key={event.id}

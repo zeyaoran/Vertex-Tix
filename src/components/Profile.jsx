@@ -1,21 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  CalendarDays,
-  Camera,
-  Clock3,
-  Edit3,
-  Loader2,
-  LogOut,
-  Mail,
-  Save,
-  ShieldCheck,
-  Ticket,
-  WalletCards,
-  X,
-} from "lucide-react";
+import { CalendarDays, Camera, Clock3, Edit3, Loader2, LogOut, Mail, Save, ShieldCheck, Ticket, WalletCards, X } from "lucide-react";
 import toast from "react-hot-toast";
 
-import api from "../api";
+import api from "../api/index";
 import { formatRupiah } from "../utils/tickets";
 import { clearAuthSession, getAuthUser, setAuthUser } from "../utils/auth";
 import ConfirmDialog from "./ConfirmDialog";
@@ -96,14 +83,8 @@ export default function Profile() {
   }, [imageFile]);
 
   const stats = useMemo(() => {
-    const totalTickets = transactions.reduce(
-      (sum, trx) => sum + Number(trx.jumlah || 0),
-      0
-    );
-    const totalSpent = transactions.reduce(
-      (sum, trx) => sum + Number(trx.total_harga || 0),
-      0
-    );
+    const totalTickets = transactions.reduce((sum, trx) => sum + Number(trx.jumlah || 0), 0);
+    const totalSpent = transactions.reduce((sum, trx) => sum + Number(trx.total_harga || 0), 0);
     return { orders: transactions.length, totalTickets, totalSpent };
   }, [transactions]);
 
@@ -185,8 +166,7 @@ export default function Profile() {
       setMessage("Profile updated successfully.");
       toast.success("Profile updated successfully.");
     } catch (err) {
-      const msg =
-        err.response?.data?.message || "Profile update failed.";
+      const msg = err.response?.data?.message || "Profile update failed.";
       setError(msg);
       toast.error(msg);
     } finally {
@@ -195,12 +175,7 @@ export default function Profile() {
   };
 
   if (loading && !user) {
-    return (
-      <LoadingScreen
-        title="Loading Profile"
-        subtitle="Pulling your account details..."
-      />
-    );
+    return <LoadingScreen title="Loading Profile" subtitle="Pulling your account details..." />;
   }
 
   return (
@@ -223,23 +198,12 @@ export default function Profile() {
           <div className="absolute -right-20 top-0 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl" />
 
           <div className="relative p-7 md:p-10">
-            <form
-              onSubmit={handleSave}
-              className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
-            >
+            <form onSubmit={handleSave} className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               {/* LEFT */}
               <div className="flex flex-col gap-6 md:flex-row md:items-end">
                 {/* AVATAR */}
                 <div className="relative w-fit">
-                  {previewUrl ? (
-                    <img
-                      src={previewUrl}
-                      alt="profile preview"
-                      className="h-36 w-36 rounded-full border-4 border-pink-500 object-cover shadow-[0_0_45px_rgba(236,72,153,0.45)]"
-                    />
-                  ) : (
-                    <UserAvatar user={user} size="xl" />
-                  )}
+                  {previewUrl ? <img src={previewUrl} alt="profile preview" className="h-36 w-36 rounded-full border-4 border-pink-500 object-cover shadow-[0_0_45px_rgba(236,72,153,0.45)]" /> : <UserAvatar user={user} size="xl" />}
 
                   {editing && (
                     <button
@@ -251,36 +215,22 @@ export default function Profile() {
                     </button>
                   )}
 
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                    className="hidden"
-                    onChange={(e) =>
-                      setImageFile(e.target.files?.[0] || null)
-                    }
-                  />
+                  <input ref={fileInputRef} type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => setImageFile(e.target.files?.[0] || null)} />
                 </div>
 
                 {/* INFO */}
                 <div className="min-w-0">
-                  <p className="text-xs uppercase tracking-[0.35em] text-pink-300">
-                    Member Profile
-                  </p>
+                  <p className="text-xs uppercase tracking-[0.35em] text-pink-300">Member Profile</p>
 
                   {editing ? (
                     <input
                       value={form.name}
-                      onChange={(e) =>
-                        setForm({ ...form, name: e.target.value })
-                      }
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className="mt-3 w-full max-w-xl rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-4xl font-black outline-none backdrop-blur-xl focus:border-pink-400 md:text-6xl"
                       required
                     />
                   ) : (
-                    <h1 className="mt-3 break-words text-4xl font-black leading-tight md:text-6xl">
-                      {user?.name || "User"}
-                    </h1>
+                    <h1 className="mt-3 break-words text-4xl font-black leading-tight md:text-6xl">{user?.name || "User"}</h1>
                   )}
 
                   <div className="mt-5 flex flex-wrap gap-3 text-sm text-gray-300">
@@ -295,15 +245,7 @@ export default function Profile() {
                     </span>
                   </div>
 
-                  {(message || error) && (
-                    <p
-                      className={`mt-5 text-sm ${
-                        error ? "text-rose-300" : "text-emerald-300"
-                      }`}
-                    >
-                      {error || message}
-                    </p>
-                  )}
+                  {(message || error) && <p className={`mt-5 text-sm ${error ? "text-rose-300" : "text-emerald-300"}`}>{error || message}</p>}
                 </div>
               </div>
 
@@ -316,11 +258,7 @@ export default function Profile() {
                       disabled={saving}
                       className="inline-flex items-center justify-center gap-2 rounded-2xl bg-pink-500 px-6 py-4 font-bold text-white transition-all duration-300 hover:bg-pink-400 hover:shadow-[0_0_35px_rgba(236,72,153,0.35)] disabled:opacity-60"
                     >
-                      {saving ? (
-                        <Loader2 size={18} className="animate-spin" />
-                      ) : (
-                        <Save size={18} />
-                      )}
+                      {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                       Save Changes
                     </button>
 
@@ -368,9 +306,7 @@ export default function Profile() {
           <div className="rounded-3xl border border-white/10 bg-[#111118] p-6 transition-all duration-300 hover:border-purple-500/20 hover:bg-[#15151d]">
             <WalletCards className="text-purple-400" />
             <p className="mt-5 text-sm text-gray-400">Total Spent</p>
-            <p className="mt-1 text-4xl font-black">
-              {formatRupiah(stats.totalSpent)}
-            </p>
+            <p className="mt-1 text-4xl font-black">{formatRupiah(stats.totalSpent)}</p>
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-[#111118] p-6 transition-all duration-300 hover:border-fuchsia-500/20 hover:bg-[#15151d]">
@@ -385,9 +321,7 @@ export default function Profile() {
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-black">Recent Transactions</h2>
-              <p className="mt-1 text-sm text-gray-400">
-                Synced directly from backend
-              </p>
+              <p className="mt-1 text-sm text-gray-400">Synced directly from backend</p>
             </div>
             <Clock3 className="text-gray-500" />
           </div>
@@ -405,32 +339,19 @@ export default function Profile() {
               const event = trx.ticket?.event || {};
 
               return (
-                <div
-                  key={trx.id_transaksi}
-                  className="flex items-center gap-4 rounded-3xl border border-white/5 bg-white/[0.03] p-4 transition-all duration-300 hover:border-pink-500/20 hover:bg-white/[0.05]"
-                >
-                  <img
-                    src={event.image_url}
-                    alt={event.title}
-                    className="h-20 w-20 rounded-2xl bg-white/5 object-cover"
-                  />
+                <div key={trx.id_transaksi} className="flex items-center gap-4 rounded-3xl border border-white/5 bg-white/[0.03] p-4 transition-all duration-300 hover:border-pink-500/20 hover:bg-white/[0.05]">
+                  <img src={event.image_url} alt={event.title} className="h-20 w-20 rounded-2xl bg-white/5 object-cover" />
 
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-lg font-bold">
-                      {event.title || "Concert Ticket"}
-                    </p>
+                    <p className="truncate text-lg font-bold">{event.title || "Concert Ticket"}</p>
                     <p className="mt-1 text-sm text-gray-400">
                       {trx.ticket?.category} • {trx.jumlah} ticket
                     </p>
                   </div>
 
                   <div className="text-right">
-                    <p className="text-lg font-black text-pink-300">
-                      {formatRupiah(trx.total_harga)}
-                    </p>
-                    <p className="mt-1 text-xs uppercase tracking-wider text-gray-500">
-                      {trx.status_pembayaran}
-                    </p>
+                    <p className="text-lg font-black text-pink-300">{formatRupiah(trx.total_harga)}</p>
+                    <p className="mt-1 text-xs uppercase tracking-wider text-gray-500">{trx.status_pembayaran}</p>
                   </div>
                 </div>
               );

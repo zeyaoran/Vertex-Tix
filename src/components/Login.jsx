@@ -3,7 +3,7 @@ import { Mail, Lock, Eye, EyeOff, Music4, User, Globe } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
-import api, { API_BASE_URL } from "../api";
+import api, { API_BASE_URL } from "../api/index";
 import {
   clearAuthSession,
   saveAuthSession,
